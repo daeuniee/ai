@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#19343d;--muted:#637780;--bg:#f4f7f5;--card:#fff;--line:#dfe8e3;--green:#166a55;--green2:#edf7f0;--dark:#173f48;--orange:#985025;--shadow:0 8px 28px #173f4809}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.65}button,input,select,textarea{font:inherit}a{color:var(--green);font-weight:700}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}.wrap{max-width:1100px;margin:auto;padding:0 26px 55px}.bar{padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px}.logo-mark{width:38px;height:38px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-size:21px}.stamp{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.05em}.hero{background:var(--dark);border-radius:22px;color:white;padding:32px;display:grid;grid-template-columns:1fr 210px;gap:25px;margin-bottom:22px;overflow:hidden}.hero h1{font-size:36px;line-height:1.2;margin:8px 0 12px;letter-spacing:-1.4px}.hero p{color:#d5e5e3;margin:0;max-width:570px}.hero small{color:#b4d7c8;font-weight:700}.hero-art{display:grid;place-items:center}.nodes{width:190px;height:138px;position:relative;border:1px solid #7bc3ac65;border-radius:18px;background:#24545a}.nodes .n{position:absolute;width:36px;height:36px;border-radius:100%;display:grid;place-items:center;background:#d5f2df;color:#17664f;font-size:20px;font-weight:bold;z-index:1}.nodes .n:nth-child(1){top:12px;left:15px}.nodes .n:nth-child(2){top:52px;left:15px}.nodes .n:nth-child(3){top:92px;left:15px}.nodes .n:nth-child(4){top:52px;left:79px;background:#e4c98c;color:#60491d}.nodes .n:nth-child(5){top:52px;right:12px;background:#81dbb5;color:#11513e}.nodes:before{content:"";position:absolute;left:33px;top:29px;width:77px;height:83px;border-top:1px solid #a2d8c099;border-bottom:1px solid #a2d8c099;transform:skew(-23deg)}.nodes:after{content:"";position:absolute;top:70px;left:35px;right:32px;border-top:1px solid #a2d8c0}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:var(--shadow);margin-bottom:16px}.card h2{font-size:21px;margin:0 0 5px;letter-spacing:-.5px}.card h3{margin:0 0 7px;font-size:16px}.sub{color:var(--muted);font-size:13px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}input:not([type=checkbox]),textarea,select{display:block;width:100%;border:1px solid #ccd9d2;border-radius:9px;background:#fff;padding:10px 12px;min-height:43px;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:2px solid #80bfa6;outline-offset:1px}textarea{resize:vertical;min-height:95px}.field{margin-bottom:12px;min-width:0}.button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;background:var(--green);color:white;text-decoration:none;font-weight:750;padding:11px 19px;min-height:44px}.btn.secondary{background:white;color:var(--ink);border-color:#c9d8d0}.btn.danger{background:#fff8f4;color:#8d482d;border-color:#e6cdbc}.btn.light{background:#ddf3e6;color:#145c47}.btn.block{width:100%}.btn:focus-visible,.tab:focus-visible{outline:3px solid #8cc6ad;outline-offset:3px}.stepbar{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.tab{border:1px solid var(--line);background:white;border-radius:12px;display:flex;align-items:center;gap:10px;padding:13px;color:var(--muted);text-align:left;font-size:13px;font-weight:700}.tab.active{border-color:var(--green);color:var(--green);background:#e9f5ee}.dot{flex:none;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e5ede8;color:var(--ink);font-weight:800}.tab.active .dot{background:var(--green);color:white}.section{display:none}.section.active{display:block}.actions{display:flex;gap:9px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:17px}.note{background:#eef5f0;color:#30594c;border-radius:11px;padding:12px 14px;font-size:13px;margin:12px 0}.note.warn{background:#fff1db;color:#75491a}.steps{display:grid;gap:10px;margin:16px 0}.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px}.step .dot{width:28px;height:28px;background:#e7f3e9;color:var(--green)}.step p{margin:2px 0;color:var(--muted);font-size:13px}.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 18px}.topic{border:1px solid #d6e3dc;background:#fbfdfb;color:var(--ink);padding:12px;text-align:left;border-radius:12px}.topic:hover,.topic.selected{border-color:var(--green);background:#eaf5ee}.topic .emoji{font-size:25px;display:block}.topic strong{display:block;margin:4px 0;font-size:14px}.topic span{font-size:12px;color:var(--muted)}.upload{border:2px dashed #c7d9ce;border-radius:12px;padding:18px;background:#fafcfb}.upload img{display:none;max-width:100%;max-height:300px;border-radius:9px;margin:12px 0;object-fit:contain}.msg{white-space:pre-line;font-size:14px;border-radius:10px;padding:11px 14px;display:none;margin-top:12px}.msg.show{display:block}.msg.error{background:#fff0ee;color:#982f29}.msg.ok{background:#e9f5ec;color:#155e43}.msg.info{background:#ecf2f5;color:#31596b}.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0}.success{text-align:center;padding:35px 22px;display:none}.success .big{font-size:58px;color:var(--green)}.success h2{font-size:26px;margin:9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{font-weight:700;color:var(--muted)}.stat b{display:block;font-size:30px;line-height:1.2;margin-top:5px}.filters{display:grid;grid-template-columns:150px 1fr 135px auto;align-items:end;gap:10px;margin:14px 0}.table-scroll{overflow-x:auto}.table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}.table th{background:#f0f5f1;color:#526a60;font-size:12px;padding:10px 12px}.table td{padding:11px 12px;border-bottom:1px solid var(--line);max-width:270px;overflow:hidden;text-overflow:ellipsis}.table td:last-child{overflow:visible}.chip{padding:4px 9px;border-radius:99px;font-size:12px;font-weight:750;background:#e8f4eb;color:#24664e}.chip.missing{background:#fff2d9;color:#8a5a22}.side{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.space{justify-content:space-between}.teacher-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.login{max-width:450px;margin:65px auto}.code-box{font-size:17px;font-weight:900;letter-spacing:.12em;background:#e6f2e8;padding:6px 12px;border-radius:8px}.mini{padding:6px 10px;min-height:32px;font-size:12px}.muted{color:var(--muted);font-size:13px}.dialog{border:0;border-radius:18px;width:min(690px,94vw);max-height:88vh;padding:24px;box-shadow:0 15px 65px #102a3466;color:var(--ink)}.dialog::backdrop{background:#17343a99}.dialog h2{margin:0 0 12px}.detail-grid{display:grid;gap:12px}.detail-grid div{background:#f4f7f4;border-radius:9px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.detail-grid b{display:block;font-size:12px;color:var(--muted)}.detail-image{display:block;width:100%;max-height:400px;object-fit:contain;border-radius:8px;margin-top:10px}.hidden{display:none!important}.empty{text-align:center;padding:28px;color:var(--muted)}.progress{height:7px;background:#e4ece7;border-radius:9px;overflow:hidden}.progress span{display:block;background:#34a278;height:100%;width:33.333%;transition:width .3s}.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:650px){.wrap{padding:0 13px 35px}.hero{grid-template-columns:1fr;padding:23px}.hero h1{font-size:29px}.hero-art{display:none}.card{padding:16px}.grid,.grid.four,.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two{grid-template-columns:1fr}.tab{padding:9px 6px;gap:5px;font-size:12px}.dot{width:24px;height:24px}.filters{grid-template-columns:1fr 1fr}.filters .searchfield{grid-column:1/-1}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:25px}.stat small{font-size:12px}.bar{padding:15px 0}.stamp{font-size:11px}.logo{font-size:16px}.actions .btn{flex:1}}
+</style>
+</head>
+<body data-view="<?= view ?>">
+<main class="wrap">
+ <header class="bar"><div class="logo"><span class="logo-mark">✳</span> 나만의 AI 연구소</div><span class="stamp">중학교 2학년 · 정보</span></header>
+ <div id="student" class="hidden">
+  <section class="hero"><div><small>45분 인공지능 체험 수업</small><h1>AI를 가르치는<br>나만의 첫 프로젝트</h1><p>데이터를 모으고, 인공지능을 학습시키고, 직접 테스트해 보세요. 마지막에 나만의 결과물을 제출합니다.</p></div><div class="hero-art" aria-hidden="true"><div class="nodes"><i class="n">✋</i><i class="n">✌</i><i class="n">✊</i><i class="n">AI</i><i class="n">✓</i></div></div></section>
+  <div id="closedNotice" class="note warn hidden">현재 제출이 마감되었습니다. 실습은 가능하지만 결과 제출은 교사에게 문의하세요.</div>
+  <form id="workForm" novalidate>
+   <section class="card" id="identity"><h2>학생 정보</h2><p class="sub">수업코드는 선생님에게 안내받으세요.</p>
+    <div class="grid four">
+     <div class="field"><label class="label" for="room">2학년 반</label><select id="room" required><option value="">반 선택</option></select></div>
+     <div class="field"><label class="label" for="number">번호</label><select id="number" required><option value="">번호 선택</option></select></div>
+     <div class="field"><label class="label" for="name">이름</label><input id="name" maxlength="20" placeholder="이름 입력" required></div>
+     <div class="field"><label class="label" for="classCode">수업코드</label><input id="classCode" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="8자리 수업코드" required></div>
+    </div>
+   </section>
+   <div class="progress" aria-label="현재 진행 단계"><span id="progress"></span></div>
+   <nav class="stepbar" aria-label="실습 단계">
+    <button class="tab active" type="button" data-step="1"><span class="dot">1</span> 따라 만들기</button>
+    <button class="tab" type="button" data-step="2"><span class="dot">2</span> 자유 제작</button>
+    <button class="tab" type="button" data-step="3"><span class="dot">3</span> 테스트·제출</button>
+   </nav>
+   <section id="step1" class="section active card">
+    <h2>가위바위보 AI 만들기</h2><p class="sub">손 모양을 학습시키고 처음 보는 손을 분류하는지 확인해 보세요.</p>
+    <a class="btn block" href="https://teachablemachine.withgoogle.com/train/" target="_blank" rel="noopener">Teachable Machine 열기 ↗</a>
+    <div class="steps">
+     <div class="step"><span class="dot">1</span><div><strong>Image Project → Standard image model</strong><p>이미지 분류 프로젝트를 선택하세요.</p></div></div>
+     <div class="step"><span class="dot">2</span><div><strong>가위 · 바위 · 보 데이터 수집</strong><p>Class 1~3의 이름을 바꾸고 Webcam → Hold to Record를 눌러 각 항목에 다양한 각도의 이미지 50~100장 정도를 수집하세요.</p></div></div>
+     <div class="step"><span class="dot">3</span><div><strong>Train Model → Preview</strong><p>학습이 끝나면 다른 각도나 친구의 손을 보여 주고 잘 구분하는지 확인하세요.</p></div></div>
+    </div>
+    <div class="note">웹캠이 안 되면 Upload로 준비한 사물 이미지를 올려도 됩니다. 얼굴, 이름표, 친구의 개인 정보는 촬영하지 마세요.</div>
+    <label class="side"><input type="checkbox" id="practiceDone"> 가위바위보 AI 학습과 테스트를 완료했어요.</label>
+    <div class="actions"><span class="muted">약 10분</span><button type="button" class="btn" data-next="2">자유 제작 시작 →</button></div>
+   </section>
+   <section id="step2" class="section card">
+    <h2>나만의 인공지능 만들기</h2><p class="sub">아래 주제를 선택하거나 새로운 아이디어를 직접 적으세요.</p>
+    <div id="topics" class="topic-grid"></div>
+    <div class="field"><label class="label" for="title">인공지능 이름</label><input id="title" maxlength="60" required placeholder="예: 스마트 학용품 분류 AI"></div>
+    <div class="grid">
+     <div class="field"><label class="label" for="class1">분류 항목 1</label><input id="class1" maxlength="30" required placeholder="예: 연필"></div>
+     <div class="field"><label class="label" for="class2">분류 항목 2</label><input id="class2" maxlength="30" required placeholder="예: 지우개"></div>
+     <div class="field"><label class="label" for="class3">분류 항목 3</label><input id="class3" maxlength="30" required placeholder="예: 필통"></div>
+    </div>
+    <div class="field"><label class="label" for="use">생활 속에서 어떻게 활용할 수 있을까요?</label><textarea id="use" maxlength="500" required placeholder="이 AI가 해결해 줄 문제와 활용 방법을 적으세요."></textarea></div>
+    <a class="btn secondary" href="https://teachablemachine.withgoogle.com/train/" target="_blank" rel="noopener">새 Teachable Machine 프로젝트 열기 ↗</a>
+    <div class="note">새로운 모델도 1단계와 같은 방법으로 학습합니다. 분류 항목마다 비슷한 개수의 데이터를 수집해 보세요.</div>
+    <div class="actions"><button type="button" class="btn secondary" data-next="1">← 이전</button><button type="button" class="btn" data-next="3">테스트·제출로 →</button></div>
+   </section>
+   <section id="step3" class="section card">
+    <h2>테스트하고 결과 제출하기</h2><p class="sub">학습에 사용하지 않은 새로운 손 모양이나 물건으로 모델을 테스트하세요.</p>
+    <div class="grid two">
+     <div class="field"><label class="label" for="total">전체 테스트 횟수</label><input id="total" type="number" min="1" max="30" value="5" required></div>
+     <div class="field"><label class="label" for="correct">올바르게 분류한 횟수</label><input id="correct" type="number" min="0" max="5" required placeholder="0~5"></div>
+    </div>
+    <div id="scoreText" class="note">테스트 결과를 입력해 보세요.</div>
+    <div class="field"><label class="label" for="fail">AI가 잘못 판단한 상황</label><textarea id="fail" maxlength="500" required placeholder="어떤 입력에서 실패했나요? 모두 맞았다면 새로운 환경에서 추가로 테스트한 상황을 작성하세요."></textarea></div>
+    <div class="field"><label class="label" for="improve">성능 개선 방법</label><textarea id="improve" maxlength="500" required placeholder="데이터를 추가하거나 배경, 각도 등을 다양하게 바꿔 학습한 결과를 적으세요."></textarea></div>
+    <label class="label" for="imageFile">결과 화면 캡처 (필수)</label>
+    <div class="upload"><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp" required><p class="muted">윈도우: Win + Shift + S로 결과 화면을 캡처한 뒤 이 화면에서 Ctrl + V로 붙여 넣거나 이미지 파일을 첨부하세요. 자동으로 크기를 줄여 전송합니다. 얼굴·이름표·다른 학생 정보는 포함하지 마세요.</p><img id="preview" alt="첨부한 화면 미리보기"><div id="imageInfo" class="muted" aria-live="polite"></div></div>
+    <div class="actions"><button type="button" class="btn secondary" data-next="2">← 이전</button><button id="submitBtn" class="btn" type="submit">선생님에게 제출하기</button></div>
+   </section>
+   <div id="studentMsg" role="alert" class="msg"></div>
+  </form>
+  <section class="card success" id="success"><div class="big">✓</div><h2>제출 완료!</h2><p id="successText"></p><p class="muted">선생님의 관제실에 저장되었습니다.</p><button class="btn secondary" type="button" id="another">새로운 제출 작성</button></section>
+ </div>
+ <div id="teacher" class="hidden">
+  <section id="login" class="card login"><h2>교사용 관제실</h2><p class="sub">교사용 비밀번호로 로그인하세요.</p><form id="loginForm"><div class="field"><label for="password" class="label">교사용 비밀번호</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn block" id="loginBtn">로그인</button></form><div id="loginMsg" class="msg" role="alert"></div></section>
+  <section id="dashboard" class="hidden">
+   <div class="teacher-bar">
+    <div><h1 style="margin:0;font-size:29px">AI 연구소 관제실</h1><p class="sub">제출 기록은 30초마다 새로고침됩니다.</p></div>
+    <div class="side"><a id="sheetLink" class="btn secondary" target="_blank" rel="noopener">스프레드시트 ↗</a><button id="logout" class="btn secondary">로그아웃</button></div>
+   </div>
+   <div class="card"><div class="side space"><div class="side"><span class="muted">학생 수업코드</span><span class="code-box" id="displayCode">—</span></div><div class="side"><span id="openStatus" class="chip">—</span><button id="toggleOpen" class="btn secondary mini">제출 마감</button></div></div><div id="teacherMsg" class="msg" role="alert"></div></div>
+   <div class="stats"><div class="stat"><small>제출 학생</small><b id="submittedCount">0</b><span class="muted">선택된 반 기준</span></div><div class="stat"><small>등록 명단</small><b id="rosterCount">—</b><span class="muted">학생명단 시트 기준</span></div><div class="stat"><small>명단 중 미제출</small><b id="missingCount">—</b><span class="muted">명단이 있어야 집계</span></div></div>
+   <section class="card"><div class="side space"><div><h2>학생별 결과</h2><p class="sub" id="lastUpdated">불러오는 중...</p></div><button id="refresh" class="btn secondary mini">새로고침</button></div>
+    <div class="filters">
+     <div><label class="label" for="roomFilter">반</label><select id="roomFilter"><option value="">전체 반</option></select></div>
+     <div class="searchfield"><label class="label" for="query">이름·번호·주제 검색</label><input id="query" placeholder="검색어 입력"></div>
+     <div><label class="label" for="statusFilter">제출 상태</label><select id="statusFilter"><option value="">전체</option><option value="submitted">제출</option><option value="missing">미제출</option></select></div>
+     <button class="btn secondary" id="clearFilter">초기화</button>
+    </div>
+    <p id="rosterNote" class="note hidden">학생명단 시트에 반·번호·이름을 입력하면 미제출 학생을 확인할 수 있습니다. 명단 미입력 반은 제출자만 표시합니다.</p>
+    <div class="table-scroll"><table class="table"><thead><tr><th>반·번호</th><th>이름</th><th>상태</th><th>인공지능 이름</th><th>테스트</th><th>제출 시각</th><th>상세</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="tableEmpty" class="empty hidden">표시할 학생이 없습니다.</p>
+    <p class="muted">같은 반·번호의 여러 제출은 가장 최근 결과로 표시합니다. 이전 기록은 스프레드시트에서 확인하세요.</p>
+   </section>
+  </section>
+  <dialog id="detail" class="dialog"><div class="side space"><h2 id="detailTitle">제출 상세</h2><button id="closeDetail" class="btn secondary mini">닫기</button></div><div id="detailContent" class="detail-grid"></div><div id="detailImageMsg" class="muted"></div><img id="detailImage" class="detail-image hidden" alt="학생 결과 화면"></dialog>
+ </div>
+ <footer class="footer">정보 수업 · 나만의 AI 연구소</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const mode=document.body.dataset.view==='teacher'?'teacher':'student';
+const msg=(el,text,type='info')=>{el.textContent=text;el.className='msg'+(text?' show '+type:'');};
+const errText=e=>String(e&&e.message||e||'오류가 발생했습니다.').replace(/^Exception:\s*/,'');
+const run=(method,...args)=>new Promise((resolve,reject)=>{
+ if(!window.google||!google.script||!google.script.run){reject(new Error('앱스 스크립트로 배포한 웹앱 주소에서 실행하세요.'));return;}
+ google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[method](...args);
+});
+const populate=(select,max,suffix='')=>{for(let i=1;i<=max;i++){const o=document.createElement('option');o.value=i;o.textContent=i+suffix;select.append(o);}};
+function newId(){return globalThis.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);}
+function studentInit(){
+ $('student').classList.remove('hidden');populate($('room'),20,'반');populate($('number'),40,'번');
+ let current=1,image='',busyImage=false,open=true,requestId=newId(),submitting=false;
+ const topics=[
+ ['✊','가위바위보 AI',['가위','바위','보']],['✏️','학용품 분류 AI',['연필','지우개','필통']],['♻️','분리수거 AI',['플라스틱','종이','캔']],['⭐','손그림 인식 AI',['하트','별','동그라미']],['🖐️','손가락 숫자 AI',['1','2','3']],['💡','자유 주제',['','','']]
+ ];
+ topics.forEach(([icon,title,classes])=>{
+  const b=document.createElement('button');b.type='button';b.className='topic';
+  const i=document.createElement('span');i.className='emoji';i.textContent=icon;
+  const strong=document.createElement('strong');strong.textContent=title;
+  const s=document.createElement('span');s.textContent=classes.filter(Boolean).join(' · ')||'직접 정하기';
+  b.append(i,strong,s);
+  b.onclick=()=>{
+    if(($('title').value||$('class1').value||$('class2').value||$('class3').value)&&!confirm('현재 작성한 이름과 분류 항목을 바꿀까요?'))return;
+    document.querySelectorAll('.topic').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+    $('title').value=title==='자유 주제'?'':title;classes.forEach((v,i)=>$('class'+(i+1)).value=v);
+  };$('topics').append(b);
+ });
+ function step(n,scroll=true){
+  current=Number(n);document.querySelectorAll('.section').forEach(el=>el.classList.toggle('active',el.id==='step'+current));
+  document.querySelectorAll('.tab').forEach(el=>{const active=Number(el.dataset.step)===current;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+  $('progress').style.width=(current/3*100)+'%';
+  if(scroll)document.querySelector('.stepbar').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>step(b.dataset.step));
+ document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>step(b.dataset.next));
+ $('classCode').addEventListener('input',()=>{$('classCode').value=$('classCode').value.toUpperCase();});
+ function updateScore(){
+  const t=Number($('total').value),c=Number($('correct').value);
+  $('correct').max=Number.isInteger(t)&&t>=1&&t<=30?t:30;
+  $('scoreText').textContent=$('correct').value!==''&&Number.isInteger(t)&&Number.isInteger(c)&&t>=1&&t<=30&&c>=0&&c<=t?'직접 테스트 결과: '+c+' / '+t+'회 성공 ('+Math.round(c/t*100)+'%)':'테스트 결과를 입력해 보세요.';
+ }
+ $('total').oninput=updateScore;$('correct').oninput=updateScore;
+ async function processImage(file){
+  if(busyImage)return;
+  image='';$('preview').removeAttribute('src');$('preview').style.display='none';
+  if(!file){$('imageInfo').textContent='';return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1024*1024){$('imageInfo').textContent='JPG, PNG, WebP 파일(20MB 이하)만 선택해 주세요.';$('imageFile').value='';return;}
+  busyImage=true;$('imageFile').disabled=true;$('imageInfo').textContent='이미지 준비 중...';$('submitBtn').disabled=true;
+  let url;
+  try{
+    url=URL.createObjectURL(file);
+    const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('이미지를 읽지 못했습니다.'));i.src=url;});
+    const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');let scale=Math.min(1,1500/Math.max(im.width,im.height)),quality=.84;
+    for(let i=0;i<12;i++){
+     canvas.width=Math.max(1,Math.round(im.width*scale));canvas.height=Math.max(1,Math.round(im.height*scale));
+     ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);
+     image=canvas.toDataURL('image/jpeg',quality);if(image.length<=850000)break;
+     if(quality>.52)quality-=.1;else scale*=.8;
+    }
+    if(image.length>850000||!image.startsWith('data:image/jpeg;base64,'))throw new Error('이미지 크기를 줄이지 못했습니다.');
+    $('preview').src=image;$('preview').style.display='block';$('imageInfo').textContent='첨부 완료 · 약 '+Math.round(image.length*.75/1024)+'KB';
+  }catch(e){image='';$('imageFile').value='';$('imageInfo').textContent=errText(e);}
+  finally{if(url)URL.revokeObjectURL(url);busyImage=false;$('imageFile').disabled=false;$('submitBtn').disabled=!open||submitting;}
+ }
+ $('imageFile').onchange=()=>processImage($('imageFile').files[0]);
+ document.addEventListener('paste',e=>{if(current!==3||busyImage||submitting)return;const item=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(item){e.preventDefault();$('imageFile').value='';processImage(item.getAsFile());}});
+ async function refreshStatus(){try{const status=await run('studentStatus');open=status.open;}catch(e){msg($('studentMsg'),errText(e),'error');return;} $('closedNotice').classList.toggle('hidden',open);$('submitBtn').disabled=!open||busyImage||submitting;}
+ refreshStatus();
+ $('workForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(submitting)return;
+  msg($('studentMsg'),'');
+  const validation=[['room',0,'반을 선택하세요.'],['number',0,'번호를 선택하세요.'],['name',0,'이름을 입력하세요.'],['classCode',0,'수업코드를 입력하세요.'],['title',2,'인공지능 이름을 적어 주세요.'],['class1',2,'분류 항목 1을 적어 주세요.'],['class2',2,'분류 항목 2를 적어 주세요.'],['class3',2,'분류 항목 3을 적어 주세요.'],['use',2,'활용 방법을 적어 주세요.'],['total',3,'전체 테스트 횟수를 확인하세요.'],['correct',3,'성공 횟수를 입력하세요.'],['fail',3,'인식 사례를 적어 주세요.'],['improve',3,'개선 방법을 적어 주세요.']];
+  function invalid(id,n,text){if(n)step(n,false);$(id).scrollIntoView({block:'center'});$(id).focus();msg($('studentMsg'),text,'error');}
+  for(const [id,n,text] of validation){if(!$(id).value.trim()||!$(id).checkValidity()){invalid(id,n,text);return;}}
+  if(new Set(['class1','class2','class3'].map(k=>$(k).value.trim().toLowerCase())).size!==3){invalid('class1',2,'서로 다른 분류 항목을 적어 주세요.');return;}
+  if(!image||busyImage){invalid('imageFile',3,'학습 결과 이미지를 첨부해 주세요.');return;}
+  if(!open){msg($('studentMsg'),'제출이 마감되었습니다.','error');return;}
+  const data={requestId,code:$('classCode').value,room:$('room').value,number:$('number').value,image};
+  ['name','title','class1','class2','class3','use','total','correct','fail','improve'].forEach(k=>data[k]=$(k).value);
+  submitting=true;$('submitBtn').disabled=true;$('submitBtn').textContent='저장 중...';msg($('studentMsg'),'결과를 저장하고 있습니다. 창을 닫지 마세요.');
+  try{
+    const result=await run('submitWork',data);
+    if(!result||!result.ok)throw new Error('제출 응답을 확인하지 못했습니다. 다시 시도하세요.');
+    $('workForm').classList.add('hidden');$('success').style.display='block';
+    $('successText').textContent='2학년 '+data.room+'반 '+data.number+'번 '+data.name+' 학생의 결과가 저장되었습니다.';
+    $('success').scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(e){msg($('studentMsg'),errText(e),'error');}
+  finally{submitting=false;$('submitBtn').disabled=!open||busyImage;$('submitBtn').textContent='선생님에게 제출하기';}
+ });
+ $('another').onclick=()=>{if(confirm('새로운 제출을 작성할까요? 이전에 저장된 결과는 그대로 유지됩니다.'))location.reload();};
+}
+function teacherInit(){
+ $('teacher').classList.remove('hidden');populate($('roomFilter'),20,'반');
+ let token='',state=null,timer=null,loading=false,detailSequence=0;
+ const updateFilters=()=>render();
+ ['roomFilter','statusFilter'].forEach(id=>$(id).onchange=updateFilters);$('query').oninput=updateFilters;
+ $('clearFilter').onclick=()=>{$('roomFilter').value='';$('query').value='';$('statusFilter').value='';render();};
+ function loggedOut(note=''){
+  token='';state=null;clearInterval(timer);if($('detail').open)$('detail').close();$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('password').value='';
+  msg($('loginMsg'),note,note?'error':'info');
+ }
+ $('loginForm').onsubmit=async e=>{
+  e.preventDefault();$('loginBtn').disabled=true;msg($('loginMsg'),'로그인 중...');
+  try{const result=await run('teacherLogin',$('password').value);token=result.token;$('password').value='';$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');await refresh();if(token)timer=setInterval(refresh,30000);}
+  catch(e){msg($('loginMsg'),errText(e),'error');}
+  finally{$('loginBtn').disabled=false;}
+ };
+ $('logout').onclick=async()=>{const t=token;loggedOut();try{await run('teacherLogout',t);}catch(e){}};
+ $('refresh').onclick=refresh;
+ $('toggleOpen').onclick=async()=>{
+  if(!state||!confirm(state.open?'학생 제출을 마감할까요?':'학생 제출을 다시 열까요?'))return;
+  $('toggleOpen').disabled=true;
+  try{await run('teacherSetOpen',token,!state.open);await refresh();}
+  catch(e){msg($('teacherMsg'),errText(e),'error');}
+  finally{$('toggleOpen').disabled=false;}
+ };
+ async function refresh(){
+  if(!token||loading)return;loading=true;$('refresh').disabled=true;
+  const t=token;
+  try{const next=await run('teacherData',t);if(t!==token)return;state=next;$('displayCode').textContent=state.classCode;$('sheetLink').href=state.spreadsheetUrl;$('openStatus').textContent=state.open?'제출 가능':'제출 마감';$('openStatus').className='chip'+(state.open?'':' missing');$('toggleOpen').textContent=state.open?'제출 마감':'제출 열기';$('lastUpdated').textContent='마지막 확인 '+new Date().toLocaleTimeString('ko-KR');msg($('teacherMsg'),'');render();}
+  catch(e){if(t!==token)return;const text=errText(e);if(text.includes('만료'))loggedOut(text);else msg($('teacherMsg'),text,'error');}
+  finally{loading=false;$('refresh').disabled=false;}
+ }
+ const key=r=>r.room+'-'+r.number;
+ function render(){
+  if(!state)return;
+  const r=$('roomFilter').value,query=$('query').value.trim().toLowerCase(),status=$('statusFilter').value;
+  const inRoom=x=>!r||String(x.room)===r;
+  const actual=new Map(),registered=new Map();
+  state.rows.filter(inRoom).forEach(row=>actual.set(key(row),row));
+  state.roster.filter(inRoom).forEach(row=>registered.set(key(row),row));
+  const missing=[...registered.values()].filter(row=>!actual.has(key(row)));
+  $('submittedCount').textContent=actual.size;$('rosterCount').textContent=registered.size||'—';$('missingCount').textContent=registered.size?missing.length:'—';
+  $('rosterNote').classList.toggle('hidden',registered.size>0&&!!r);
+  let rows=[...actual.values()].map(row=>({...row,submitted:true})).concat(missing.map(row=>({...row,submitted:false})));
+  rows=rows.filter(row=>(!status||(status==='submitted')===row.submitted)&&(!query||[row.name,row.title,row.number,row.room].some(v=>String(v||'').toLowerCase().includes(query))));
+  rows.sort((a,b)=>a.room-b.room||a.number-b.number);
+  $('rows').replaceChildren();$('tableEmpty').classList.toggle('hidden',rows.length>0);
+  rows.forEach(row=>{
+    const tr=document.createElement('tr');
+    function cell(value){const td=document.createElement('td');td.textContent=value;tr.append(td);return td;}
+    cell(row.room+'반 '+row.number+'번');cell(row.name);
+    const td=cell('');const chip=document.createElement('span');chip.className='chip'+(row.submitted?'':' missing');chip.textContent=row.submitted?'제출':'미제출';td.append(chip);
+    cell(row.title||'—');cell(row.submitted?row.correct+'/'+row.total:'—');cell(row.time||'—');
+    const last=cell('');if(row.submitted){const b=document.createElement('button');b.className='btn secondary mini';b.textContent='결과 보기';b.onclick=()=>showDetail(row);last.append(b);}else last.textContent='—';
+    $('rows').append(tr);
+  });
+ }
+ $('closeDetail').onclick=()=>$('detail').close();
+ $('detail').addEventListener('close',()=>{detailSequence++;$('detailImage').removeAttribute('src');$('detailImage').classList.add('hidden');});
+ async function showDetail(row){
+  const seq=++detailSequence;
+  $('detailTitle').textContent=row.room+'반 '+row.number+'번 '+row.name;
+  $('detailContent').replaceChildren();
+  for(const [label,value] of [['AI 이름',row.title],['분류 항목',row.classes.join(' · ')],['활용 방법',row.use],['인식 실패 사례',row.fail],['개선 방법',row.improve],['테스트 결과',row.correct+' / '+row.total+'회 성공']]){
+   const div=document.createElement('div'),b=document.createElement('b');b.textContent=label;div.append(b,document.createTextNode(value));$('detailContent').append(div);
+  }
+  $('detailImageMsg').textContent='이미지 불러오는 중...';$('detailImage').classList.add('hidden');$('detailImage').removeAttribute('src');
+  if(!$('detail').open)$('detail').showModal();
+  try{const data=await run('teacherImage',token,row.id);if(seq!==detailSequence)return;$('detailImage').src=data;$('detailImage').classList.remove('hidden');$('detailImageMsg').textContent='';}
+  catch(e){if(seq===detailSequence)$('detailImageMsg').textContent=errText(e);}
+ }
+}
+if(mode==='teacher')teacherInit();else studentInit();
+</script>
+</body>
+</html>
